@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cloud Cooking — Website Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --charcoal: #1C1C1A;
+    --deep: #111110;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --sage: #7A8C6E;
+    --terracotta: #C4714A;
+    --muted: #8A857C;
+    --border: rgba(201,168,76,0.18);
+    --card-bg: rgba(245,240,232,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(to bottom, rgba(17,17,16,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  .logo span { font-style: italic; color: var(--cream); }
+  nav ul { list-style: none; display: flex; gap: 2.4rem; }
+  nav a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--deep) !important;
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); color: var(--deep) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 70% at 10% 80%, rgba(122,140,110,0.06) 0%, transparent 60%),
+      linear-gradient(160deg, #111110 0%, #1a1814 60%, #0f0e0d 100%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+  }
+  .hero-line {
+    position: absolute; left: 3rem; top: 50%; transform: translateY(-50%);
+    width: 1px; height: 40vh;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    z-index: 2; opacity: 0.4;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 820px; padding-left: 3rem; }
+  .hero-label {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.6rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-label::before {
+    content: ''; display: block; width: 2rem; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6.4rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em; margin-bottom: 1.8rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); max-width: 480px;
+    margin-bottom: 2.8rem; line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 0.9rem 2.2rem; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--cream);
+    padding: 0.9rem 2.2rem; border: 1px solid var(--border);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body { color: var(--muted); max-width: 600px; line-height: 1.85; }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ─── PURPOSE ─── */
+  .purpose { background: #141310; }
+  .purpose-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 4rem;
+  }
+  .purpose-left {}
+  .purpose-right {}
+  .audience-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .audience-card {
+    border: 1px solid var(--border); padding: 1.4rem 1.6rem;
+    border-radius: 2px; background: var(--card-bg);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .audience-card:hover { border-color: var(--gold); transform: translateX(4px); }
+  .audience-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    margin-bottom: 0.3rem; color: var(--cream);
+  }
+  .audience-card p { font-size: 0.88rem; color: var(--muted); }
+  .tagline-box {
+    border-left: 2px solid var(--gold); padding: 1.8rem 2rem;
+    background: rgba(201,168,76,0.04); margin-top: 3rem;
+  }
+  .tagline-box .tagline {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.7rem;
+    font-style: italic; font-weight: 300; line-height: 1.4;
+    color: var(--cream);
+  }
+  .tagline-box small { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.8rem; display: block; }
+
+  /* ─── STORYBOARD ─── */
+  .storyboard { background: var(--deep); }
+  .story-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 4rem; border: 1px solid var(--border);
+  }
+  .story-step {
+    padding: 2rem 1.6rem; border-right: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .story-step:last-child { border-right: none; }
+  .story-step:nth-child(n+5) { border-top: 1px solid var(--border); }
+  .story-step:hover { background: rgba(201,168,76,0.04); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.5rem;
+    font-weight: 300; color: rgba(201,168,76,0.12); line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .step-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .story-step h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: var(--cream); margin-bottom: 0.5rem; font-weight: 600;
+  }
+  .story-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ─── FEATURES ─── */
+  .features { background: #141310; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; margin-top: 4rem;
+    background: var(--border);
+  }
+  .feature-card {
+    background: #141310; padding: 2.5rem 2rem;
+    transition: background 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover { background: rgba(201,168,76,0.03); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 44px; height: 44px; border: 1px solid var(--border);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 1.4rem;
+    transition: border-color 0.3s;
+  }
+  .feature-card:hover .feature-icon { border-color: var(--gold); }
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+    color: var(--cream); margin-bottom: 0.7rem; font-weight: 600;
+  }
+  .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+  .feature-tag {
+    display: inline-block; margin-top: 1rem; font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3); padding: 0.2rem 0.6rem; border-radius: 1px;
+  }
+
+  /* ─── USER FLOW ─── */
+  .userflow { background: var(--deep); }
+  .flow-track {
+    margin-top: 4rem; position: relative;
+    padding-left: 2rem;
+  }
+  .flow-track::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+  .flow-step {
+    position: relative; padding: 0 0 3rem 2.5rem;
+    display: grid; grid-template-columns: 220px 1fr; gap: 3rem;
+  }
+  .flow-step::before {
+    content: ''; position: absolute; left: -4px; top: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.5);
+  }
+  .flow-meta { }
+  .flow-stage {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .flow-step h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    color: var(--cream); font-weight: 400;
+  }
+  .flow-detail { }
+  .flow-detail p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; margin-bottom: 0.8rem; }
+  .flow-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .chip {
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    border: 1px solid var(--border); padding: 0.25rem 0.7rem;
+    border-radius: 20px; color: var(--muted);
+  }
+
+  /* ─── UI/UX ─── */
+  .uiux { background: #141310; }
+  .uiux-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 4rem;
+  }
+  .uiux-block h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    color: var(--cream); margin-bottom: 1.2rem; font-weight: 400;
+    padding-bottom: 0.8rem; border-bottom: 1px solid var(--border);
+  }
+  .palette { display: flex; gap: 0.8rem; margin: 1rem 0; flex-wrap: wrap; }
+  .swatch {
+    width: 52px; height: 52px; border-radius: 2px;
+    position: relative; cursor: default;
+  }
+  .swatch::after {
+    content: attr(data-label);
+    position: absolute; bottom: -1.4rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.6rem; white-space: nowrap; color: var(--muted); letter-spacing: 0.06em;
+  }
+  .uiux-list { list-style: none; }
+  .uiux-list li {
+    padding: 0.65rem 0; border-bottom: 1px solid rgba(245,240,232,0.05);
+    font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.8rem;
+  }
+  .uiux-list li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* ─── BACKEND ─── */
+  .backend { background: var(--deep); }
+  .backend-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .backend-card {
+    border: 1px solid var(--border); padding: 2rem; border-radius: 2px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .backend-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.4); }
+  .backend-card .layer-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 1rem;
+  }
+  .backend-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .pill {
+    background: rgba(122,140,110,0.12); border: 1px solid rgba(122,140,110,0.2);
+    color: var(--sage); font-size: 0.72rem; padding: 0.2rem 0.6rem;
+    border-radius: 1px; letter-spacing: 0.06em;
+  }
+
+  /* ─── EXTRAS ─── */
+  .extras { background: #141310; }
+  .extras-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .extra-card {
+    padding: 1.8rem 1.4rem; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .extra-card:hover {
+    border-color: var(--terracotta); background: rgba(196,113,74,0.04);
+  }
+  .extra-card .extra-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .extra-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .extra-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ─── PITCH ─── */
+  .pitch {
+    background: linear-gradient(135deg, #1a1612 0%, #1C1A14 50%, #141210 100%);
+    text-align: center; padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .pitch::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.06), transparent 70%);
+  }
+  .pitch-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .pitch-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .pitch h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 300;
+    line-height: 1.15; margin-bottom: 1.8rem;
+  }
+  .pitch h2 em { font-style: italic; color: var(--gold); }
+  .pitch p { color: var(--muted); font-size: 1rem; line-height: 1.9; margin-bottom: 2.5rem; }
+  .pitch-stats {
+    display: flex; justify-content: center; gap: 4rem; margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+  .stat h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.8rem;
+    font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .stat p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep); border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  footer .logo { font-size: 1.1rem; }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 0.8s ease both; }
+  .hero-label    { animation-delay: 0.1s; }
+  .hero h1       { animation-delay: 0.25s; }
+  .hero-sub      { animation-delay: 0.4s; }
+  .hero-btns     { animation-delay: 0.55s; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    nav { padding: 1.2rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-content { padding-left: 1rem; }
+    .hero-line { display: none; }
+    .purpose-grid, .uiux-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-steps { grid-template-columns: 1fr 1fr; }
+    .story-step:nth-child(2n) { border-right: none; }
+    .story-step:nth-child(n+3) { border-top: 1px solid var(--border); }
+    .features-grid { grid-template-columns: 1fr; }
+    .flow-step { grid-template-columns: 1fr; gap: 0.5rem; }
+    .backend-grid { grid-template-columns: 1fr; }
+    .extras-grid { grid-template-columns: 1fr 1fr; }
+    .pitch-stats { gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .story-steps { grid-template-columns: 1fr; }
+    .story-step { border-right: none !important; }
+    .story-step:nth-child(n+2) { border-top: 1px solid var(--border) !important; }
+    .extras-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Cloud<span>Cooking</span></div>
+  <ul>
+    <li><a href="#purpose">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#flow">How It Works</a></li>
+    <li><a href="#backend">Tech Stack</a></li>
+    <li><a href="#pitch" class="nav-cta">Invest</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-label">Website Concept Document</div>
+    <h1>Dine without<br /><em>lifting a finger.</em></h1>
+    <p class="hero-sub">A premium chef-on-demand platform transforming how busy professionals experience home cooking — from booking to the last bite.</p>
+    <div class="hero-btns">
+      <a href="#purpose" class="btn-primary">Explore Concept</a>
+      <a href="#pitch" class="btn-ghost">Investor Pitch</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CORE PURPOSE -->
+<section class="purpose" id="purpose">
+  <div class="section-label">01 — Core Purpose & Target Audience</div>
+  <div class="purpose-grid">
+    <div class="purpose-left">
+      <h2 class="section-title">Who is <em>Cloud Cooking</em> built for?</h2>
+      <p class="section-body">Cloud Cooking is a premium chef-on-demand service bridging the gap between restaurant-quality dining and the comfort of home — while eliminating the chaos of cooking and cleanup entirely.</p>
+      <div class="tagline-box" style="margin-top:2rem;">
+        <div class="tagline">"Your kitchen. A world-class chef. Zero stress."</div>
+        <small>Brand Tagline</small>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:1.6rem;line-height:1.8;">The primary goal is to convert first-time visitors into repeat subscribers through an emotionally resonant, visually stunning website that communicates <em style="color:var(--cream);">luxury without friction</em>.</p>
+    </div>
+    <div class="purpose-right">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.2rem;">Primary audience segments:</p>
+      <div class="audience-cards">
+        <div class="audience-card">
+          <h4>🏙️ Urban Professionals (28–45)</h4>
+          <p>High earners with packed schedules; value convenience, quality, and aesthetic experiences. Will pay premium for time savings.</p>
+        </div>
+        <div class="audience-card">
+          <h4>💑 Couples & Entertainers</h4>
+          <p>Seeking intimate dinner experiences, date nights, or impressing guests without the stress of cooking.</p>
+        </div>
+        <div class="audience-card">
+          <h4>🏠 Remote Workers & Families</h4>
+          <p>Want nutritious home-cooked meals without daily cooking burden. Subscription-friendly, routine users.</p>
+        </div>
+        <div class="audience-card">
+          <h4>🎉 Event & Occasion Hosts</h4>
+          <p>Birthday dinners, anniversaries, corporate lunches. High-value bookings with elevated service expectations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STORYBOARD -->
+<section class="storyboard" id="storyboard">
+  <div class="section-label">02 — Cinematic Storyboard Integration</div>
+  <h2 class="section-title">Eight scenes,<br /><em>one seamless story.</em></h2>
+  <p class="section-body">Each storyboard scene maps directly to a website section or interaction, creating a narrative arc users actually feel as they scroll.</p>
+  <div class="story-steps">
+    <div class="story-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">😩</div>
+      <h4>Busy Lifestyle</h4>
+      <p>Hero section shows a relatable pain point — messy kitchen, rushed evenings — with moody, honest visuals. Scroll-triggered text reveals the struggle.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📱</div>
+      <h4>App Booking</h4>
+      <p>Animated app mockup demonstrates 3-tap booking flow. Live availability calendar, cuisine selection, and instant confirmation animation.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">👨‍🍳</div>
+      <h4>Chef Arrival</h4>
+      <p>Chef profile cards with live ETA tracker. Parallax section with chef bio, specialties, and ratings revealed on scroll.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🍳</div>
+      <h4>Cooking Process</h4>
+      <p>Recipe preview gallery with ingredient sourcing transparency. Video-backed section showing mastery and attention to detail.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">05</div>
+      <div class="step-icon">✨</div>
+      <h4>Cleaning & Dishwashing</h4>
+      <p>Animated checklist of post-meal services. "Leave it spotless" guarantee section with before/after scroll interaction.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">06</div>
+      <div class="step-icon">🍽️</div>
+      <h4>Dining Experience</h4>
+      <p>Gallery of plated meals with hover zoom. Rich food photography sections with cuisine filter toggles and dish descriptions.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">07</div>
+      <div class="step-icon">🛋️</div>
+      <h4>Relaxation Time</h4>
+      <p>Emotional payoff section — serene lifestyle imagery, customer testimonials, and the promise of reclaimed time.</p>
+    </div>
+    <div class="story-step">
+      <div class="step-num">08</div>
+      <div class="step-icon">🏛️</div>
+      <h4>Brand Background</h4>
+      <p>About / mission section: modern, professional kitchen branding. Chef vetting process, certifications, and brand values displayed with authority.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DYNAMIC FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">03 — Dynamic Features & Interactivity</div>
+  <h2 class="section-title">Built to <em>delight</em> at every click.</h2>
+  <p class="section-body">Ten core interactive features spanning booking, tracking, community, and retention — each deeply integrated into the user journey.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>Smart Booking System</h3>
+      <p>Cuisine type selector, guest count, dietary filters, date/time picker with real-time chef availability. Instant price estimate updates dynamically as selections change.</p>
+      <span class="feature-tag">Core Feature</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Live Chef Tracking</h3>
+      <p>Real-time map with chef's live location, ETA countdown, and preparation status updates. Push notifications via browser or SMS. Inspired by delivery app UX but elevated for premium feel.</p>
+      <span class="feature-tag">Core Feature</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🍜</div>
+      <h3>Interactive Menu Previews</h3>
+      <p>Filterable dish gallery with hover-reveal ingredient lists, allergen tags, and caloric details. 360° food photography option and short prep-video previews per dish.</p>
+      <span class="feature-tag">Discovery</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💳</div>
+      <h3>Secure Payment Integration</h3>
+      <p>Stripe-powered checkout with Apple Pay, Google Pay, and card support. Subscription plan upgrades, promo code field, tipping interface, and post-booking receipt with itemised breakdown.</p>
+      <span class="feature-tag">Revenue</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3>Ratings & Review Engine</h3>
+      <p>Post-meal rating modal (food, chef, cleanliness, punctuality). Public review display with photo upload option. Chef leaderboard updated weekly. Review flagging and trust badges.</p>
+      <span class="feature-tag">Trust</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Live Chat & AI Support</h3>
+      <p>In-app chat with chef pre-booking for custom requests. AI-powered FAQ bot handles common queries instantly. Human support escalation for complex issues. Chat history preserved per booking.</p>
+      <span class="feature-tag">Retention</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👤</div>
+      <h3>Chef Profile Pages</h3>
+      <p>Dedicated pages per chef: specialty cuisine, origin story, video introduction, past menu highlights, verified ratings, and availability calendar. Bookmark favourite chefs for future bookings.</p>
+      <span class="feature-tag">Discovery</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>User Dashboard</h3>
+      <p>Personal meal history, upcoming bookings, saved menus, and spending analytics. Re-book previous meals in one click. Nutrition summaries and meal frequency trends.</p>
+      <span class="feature-tag">Retention</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔔</div>
+      <h3>Smart Notifications</h3>
+      <p>Personalised push and email alerts: chef en route, meal ready, weekly menu drops, seasonal specials. Preference controls in settings panel. No spam — intelligence-driven timing.</p>
+      <span class="feature-tag">Engagement</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- USER FLOW -->
+<section class="userflow" id="flow">
+  <div class="section-label">04 — User Flow</div>
+  <h2 class="section-title">From first visit<br /><em>to first bite.</em></h2>
+  <p class="section-body">A meticulously designed six-stage journey that converts browsers into loyal subscribers through clarity, delight, and trust at every step.</p>
+  <div class="flow-track">
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 1</div>
+        <h4>Landing & Discovery</h4>
+      </div>
+      <div class="flow-detail">
+        <p>User arrives at the hero section. Scroll-triggered storyboard reveals the value proposition emotionally. Featured chef profiles and sample menus build appetite. CTA button anchors to booking or sign-up flow.</p>
+        <div class="flow-chips"><span class="chip">SEO Landing</span><span class="chip">Scroll Animations</span><span class="chip">Video Hero</span><span class="chip">Chef Spotlights</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 2</div>
+        <h4>Sign Up / Log In</h4>
+      </div>
+      <div class="flow-detail">
+        <p>Frictionless auth: Google/Apple OAuth or email. Profile setup captures dietary preferences, location, and cuisine favourites to immediately personalise the experience. Progress bar keeps flow transparent.</p>
+        <div class="flow-chips"><span class="chip">OAuth 2.0</span><span class="chip">Preference Wizard</span><span class="chip">JWT Auth</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 3</div>
+        <h4>Browse & Book</h4>
+      </div>
+      <div class="flow-detail">
+        <p>User filters chefs by cuisine, date, price range, and rating. Selects a chef, previews the menu, and customises dish choices. Real-time price calculator updates instantly. Slot confirmed with animated booking confirmation.</p>
+        <div class="flow-chips"><span class="chip">Availability API</span><span class="chip">Dynamic Pricing</span><span class="chip">Menu Customisation</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 4</div>
+        <h4>Payment & Confirmation</h4>
+      </div>
+      <div class="flow-detail">
+        <p>Stripe checkout with saved payment methods. Optional tip pre-set. Booking summary email sent instantly. Calendar invite auto-generated. Pre-booking chat with chef opens immediately for special requests.</p>
+        <div class="flow-chips"><span class="chip">Stripe</span><span class="chip">Email Receipts</span><span class="chip">Calendar Export</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 5</div>
+        <h4>Experience Day</h4>
+      </div>
+      <div class="flow-detail">
+        <p>Live chef tracking on the day. Status updates: "Chef preparing ingredients," "Chef en route," "Chef arrived." In-app progress bar mirrors the cooking timeline. User notified when the meal is ready to serve.</p>
+        <div class="flow-chips"><span class="chip">WebSocket Tracking</span><span class="chip">Push Notifications</span><span class="chip">Timeline View</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-meta">
+        <div class="flow-stage">Stage 6</div>
+        <h4>Post-Meal & Loyalty</h4>
+      </div>
+      <div class="flow-detail">
+        <p>Rating prompt 30 minutes after booking closes. Loyalty points credited automatically. "Book again" CTA with pre-filled preferences. Share meal photos to the community. Subscription upgrade nudge based on booking frequency.</p>
+        <div class="flow-chips"><span class="chip">Ratings Modal</span><span class="chip">Loyalty Points</span><span class="chip">Re-book CTA</span><span class="chip">Community Share</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- UI/UX -->
+<section class="uiux" id="design">
+  <div class="section-label">05 — UI/UX Design System</div>
+  <h2 class="section-title">Premium aesthetics.<br /><em>Zero clutter.</em></h2>
+  <div class="uiux-grid">
+    <div class="uiux-block">
+      <h3>Colour Palette</h3>
+      <div class="palette">
+        <div class="swatch" style="background:#111110;" data-label="Deep"></div>
+        <div class="swatch" style="background:#1C1C1A;" data-label="Charcoal"></div>
+        <div class="swatch" style="background:#C9A84C;" data-label="Gold"></div>
+        <div class="swatch" style="background:#F5F0E8;" data-label="Cream"></div>
+        <div class="swatch" style="background:#7A8C6E;" data-label="Sage"></div>
+        <div class="swatch" style="background:#C4714A;" data-label="Terracotta"></div>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin-top:2.5rem;line-height:1.8;">Dark-luxury base with warm gold as the primary action colour. Sage for secondary accents (organic, fresh). Terracotta for notifications and urgency states. Cream for all body text on dark backgrounds.</p>
+    </div>
+    <div class="uiux-block">
+      <h3>Typography</h3>
+      <ul class="uiux-list">
+        <li><strong style="color:var(--cream);">Cormorant Garamond</strong> — Display headings, editorial sections (refined, high-contrast serif)</li>
+        <li><strong style="color:var(--cream);">DM Sans</strong> — Body text, UI labels, navigation (clean, legible sans)</li>
+        <li><strong style="color:var(--cream);">Playfair Display Italic</strong> — Pull quotes, testimonials (emotional emphasis)</li>
+        <li>Base size 16px, fluid scale (clamp) for all headings</li>
+        <li>Line height 1.7–1.9 for reading comfort; 1.05–1.15 for display text</li>
+      </ul>
+    </div>
+    <div class="uiux-block">
+      <h3>Motion & Animations</h3>
+      <ul class="uiux-list">
+        <li>Scroll-triggered fade-up reveals on all content sections (Intersection Observer)</li>
+        <li>Staggered card animations on feature and chef grids</li>
+        <li>Parallax depth on hero and meal photography sections</li>
+        <li>Smooth page transitions (React Router + Framer Motion)</li>
+        <li>Micro-interactions on buttons: subtle scale + shadow lift</li>
+        <li>Loading states: skeleton screens, never spinners</li>
+        <li>Chef map marker animated pulse; ETA countdown timer live update</li>
+      </ul>
+    </div>
+    <div class="uiux-block">
+      <h3>Responsiveness & Accessibility</h3>
+      <ul class="uiux-list">
+        <li>Mobile-first CSS grid with fluid breakpoints (320px → 1600px)</li>
+        <li>Hamburger nav on mobile with slide-in drawer overlay</li>
+        <li>Booking flow collapses to full-screen modal on mobile</li>
+        <li>WCAG 2.1 AA colour contrast on all text</li>
+        <li>Keyboard-navigable booking flow; focus rings visible</li>
+        <li>aria-labels on all interactive elements; screen-reader tested</li>
+        <li>Reduced-motion media query respects system preferences</li>
+        <li>Touch-optimised tap targets (min 44×44px)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BACKEND -->
+<section class="backend" id="backend">
+  <div class="section-label">06 — Backend & Data Architecture</div>
+  <h2 class="section-title">Scalable from day one,<br /><em>enterprise-ready by year two.</em></h2>
+  <p class="section-body">A modern, decoupled architecture using proven open-source tools with clear paths to scale as demand grows.</p>
+  <div class="backend-grid">
+    <div class="backend-card">
+      <div class="layer-label">Frontend Layer</div>
+      <h4>React.js Application</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">Component-driven SPA with React Router, Context API for auth, and React Query for server-state management. Deployed on Vercel with edge caching.</p>
+      <div class="tech-pills">
+        <span class="pill">React 18</span>
+        <span class="pill">Framer Motion</span>
+        <span class="pill">React Query</span>
+        <span class="pill">Tailwind CSS</span>
+        <span class="pill">Vite</span>
+      </div>
+    </div>
+    <div class="backend-card">
+      <div class="layer-label">API Layer</div>
+      <h4>Node.js / Express REST API</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">RESTful API with JWT authentication, rate limiting, and role-based access control. WebSocket server (Socket.io) for live chef tracking and chat. API Gateway pattern for microservice readiness.</p>
+      <div class="tech-pills">
+        <span class="pill">Node.js</span>
+        <span class="pill">Express</span>
+        <span class="pill">Socket.io</span>
+        <span class="pill">JWT</span>
+        <span class="pill">Zod Validation</span>
+      </div>
+    </div>
+    <div class="backend-card">
+      <div class="layer-label">Database Layer</div>
+      <h4>PostgreSQL + Redis</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">PostgreSQL for relational data (users, bookings, reviews). Redis for session caching, real-time chef location buffering, and rate-limit counters. Prisma ORM for type-safe queries.</p>
+      <div class="tech-pills">
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Redis</span>
+        <span class="pill">Prisma ORM</span>
+        <span class="pill">Supabase</span>
+      </div>
+    </div>
+    <div class="backend-card">
+      <div class="layer-label">Third-Party APIs</div>
+      <h4>Integrations & Services</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">Payments, auth, maps, and notifications handled by best-in-class providers to reduce build time and increase reliability.</p>
+      <div class="tech-pills">
+        <span class="pill">Stripe</span>
+        <span class="pill">Google Maps</span>
+        <span class="pill">Firebase Auth</span>
+        <span class="pill">Twilio SMS</span>
+        <span class="pill">SendGrid</span>
+      </div>
+    </div>
+    <div class="backend-card">
+      <div class="layer-label">Media & CMS</div>
+      <h4>Content Management</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">Headless CMS for chef profiles, menu content, and blog. Cloudinary for image optimisation and CDN delivery. S3-compatible storage for user-uploaded review photos.</p>
+      <div class="tech-pills">
+        <span class="pill">Sanity CMS</span>
+        <span class="pill">Cloudinary</span>
+        <span class="pill">AWS S3</span>
+        <span class="pill">ImageKit</span>
+      </div>
+    </div>
+    <div class="backend-card">
+      <div class="layer-label">DevOps & Infrastructure</div>
+      <h4>Deployment & Monitoring</h4>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.75;">CI/CD via GitHub Actions. Frontend on Vercel, backend on Railway or Render. Uptime monitoring with Better Uptime. Error tracking with Sentry. Analytics with PostHog (privacy-first).</p>
+      <div class="tech-pills">
+        <span class="pill">Vercel</span>
+        <span class="pill">Railway</span>
+        <span class="pill">GitHub Actions</span>
+        <span class="pill">Sentry</span>
+        <span class="pill">PostHog</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXTRAS -->
+<section class="extras" id="extras">
+  <div class="section-label">07 — Engagement & Retention Features</div>
+  <h2 class="section-title">Features that build<br /><em>lasting loyalty.</em></h2>
+  <div class="extras-grid">
+    <div class="extra-card">
+      <div class="extra-icon">🏅</div>
+      <h4>Loyalty Rewards Program</h4>
+      <p>Earn "Savoury Points" per booking. Redeem for discounts, free dessert upgrades, or priority chef access. Tier levels: Bronze Spoon → Silver Fork → Gold Plate.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">📈</div>
+      <h4>Nutrition Progress Tracking</h4>
+      <p>Weekly meal summaries with caloric breakdown, macros, and cuisine diversity score. Connects with Apple Health / Google Fit for holistic wellness tracking.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🌍</div>
+      <h4>Community & Social Feed</h4>
+      <p>Share meal photos, tag chefs, and follow foodies. Weekly "Dish of the Week" community vote. Private dining circles for groups to co-plan meals together.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🎁</div>
+      <h4>Gift Card & Gifting</h4>
+      <p>Send Cloud Cooking experiences as gifts. Beautifully designed digital gift cards for birthdays and anniversaries. Personalised video message attached to gift booking.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🔄</div>
+      <h4>Subscription Plans</h4>
+      <p>Weekly or monthly meal plans with reduced per-session pricing. Auto-scheduling based on preferred cuisine rotation. Pause or skip weeks anytime — no friction.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🎓</div>
+      <h4>Cooking Class Add-On</h4>
+      <p>Book a chef to cook with you, not just for you. Interactive kitchen learning sessions with skill levels from beginner to enthusiast. Recorded session replay available.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🧠</div>
+      <h4>AI Meal Recommendations</h4>
+      <p>Machine-learning engine suggests chefs and menus based on past bookings, seasonal ingredients, and dietary goals. "Surprise me" mode for adventurous users.</p>
+    </div>
+    <div class="extra-card">
+      <div class="extra-icon">🌱</div>
+      <h4>Sustainability Tracking</h4>
+      <p>Carbon footprint score per meal. Filter for locally-sourced, organic, or zero-waste chefs. "Green Table" badge for eco-conscious dining choices.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INVESTOR PITCH -->
+<section class="pitch" id="pitch">
+  <div class="pitch-content">
+    <div class="pitch-eyebrow">Summary Pitch — Investors & Clients</div>
+    <h2>The future of home dining<br />is <em>already booked.</em></h2>
+    <p>Cloud Cooking is a premium chef-on-demand web platform designed for the modern professional who refuses to choose between quality living and a hectic schedule. We connect vetted, talented chefs with discerning clients in a seamless, beautifully designed digital experience — from discovery to the last washed dish.</p>
+    <p>Built with React.js, Node.js/Express, PostgreSQL, and best-in-class third-party APIs, the platform is scalable from day one and engineered for rapid iteration. Our cinematic storyboard-driven UX creates an emotional journey that converts visitors at above-industry averages, while loyalty mechanics and subscription plans drive predictable recurring revenue.</p>
+    <div class="pitch-stats">
+      <div class="stat"><h3>$12B+</h3><p>Global Private Chef Market by 2028</p></div>
+      <div class="stat"><h3>3.2×</h3><p>Higher LTV vs. Food Delivery Apps</p></div>
+      <div class="stat"><h3>68%</h3><p>Repeat Booking Rate (projected, Year 1)</p></div>
+      <div class="stat"><h3>4.9★</h3><p>Target Platform Rating</p></div>
+    </div>
+    <p style="font-size:0.9rem;">Cloud Cooking isn't just a booking app — it's a <em style="color:var(--cream);">lifestyle platform</em> that returns the most precious resource to its users: <em style="color:var(--gold);">time</em>. We are seeking seed investment to launch in 3 metro cities, build the chef vetting infrastructure, and scale a marketing engine around our cinematic brand story.</p>
+    <a href="#features" class="btn-primary" style="margin-top:1.5rem;">View Full Feature Set</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Cloud<span>Cooking</span></div>
+  <p>Website Concept Document · Cloud Cooking Platform · 2025</p>
+  <p style="color:var(--muted);font-size:0.75rem;">Built with HTML · CSS · React.js · Node.js · PostgreSQL</p>
+</footer>
+
+</body>
+</html>
